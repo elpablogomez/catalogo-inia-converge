@@ -372,9 +372,17 @@ def check_single_website(item: dict) -> dict:
         return "Inactiva", f"HTTP {code}"
 
     try:
-        resp = requests.head(url, headers=HEADERS, timeout=15, allow_redirects=True)
-        if resp.status_code in (403, 405, 406, 501) or resp.status_code >= 400:
-            resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True, stream=True)
+        resp = None
+        try:
+            resp = requests.head(url, headers=HEADERS, timeout=15, allow_redirects=True)
+        except requests.exceptions.RequestException:
+            resp = None
+
+        if resp is None or resp.status_code in (403, 405, 406, 501) or resp.status_code >= 400:
+            try:
+                resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True, stream=True)
+            except requests.exceptions.ConnectionError:
+                resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15, allow_redirects=True, stream=True)
             resp.close()
         estado, detalle = _classify_status(resp.status_code)
     except requests.exceptions.SSLError:
