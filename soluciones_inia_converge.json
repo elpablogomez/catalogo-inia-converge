@@ -435,8 +435,8 @@
     "fecha_publicacion_web": "2026-06-26",
     "evidencia_correo": "Carlos Schiavi (2026-06-26 13:40): 'Creo que quedó todo... Bien, ahí quedó reordenado. Buen finde.'",
     "fecha_testimonio": "2026-06-26",
-    "web_estado": "Inactiva",
-    "web_detalle": "Timeout (>15s)",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
     "web_ultimo_chequeo": "2026-12-09",
     "convocatoria_postulacion": "Mayo 2025"
   },
