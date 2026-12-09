@@ -162,6 +162,30 @@
       display: inline-block;
       white-space: nowrap;
     }
+    .badge-web-status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .web-activa {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+    .web-inactiva {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+    .web-waf {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+    .web-desconocido {
+      background-color: #f1f5f9;
+      color: #64748b;
+    }
     .periodo-box {
       font-size: 0.75rem;
       line-height: 1.25;
@@ -349,10 +373,11 @@
               <th style="min-width: 70px; text-align: center;">Testimonio</th>
               <th style="min-width: 60px; text-align: center;">Ficha</th>
               <th style="min-width: 60px; text-align: center;">Web</th>
+              <th class="sortable text-center" data-sort-key="webestado" style="min-width: 90px;">Estado Web <i class="fa-solid fa-sort sort-icon"></i></th>
             </tr>
           </thead>
           <tbody>
-          <tr data-solucion="AgriTechnovation" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-21">
+          <tr data-solucion="AgriTechnovation" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-21" data-webestado="Activa">
               <td class="fw-bold text-dark">AgriTechnovation</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Agricultura De Precisión</td>
@@ -364,8 +389,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agritechnovation/Videotestimonio_AgriTechnovation.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agritechnovation/AgriTechnovation_Ficha.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://agritechnovation.lat/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Agroyeitos" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-03-10">
+          <tr data-solucion="Agroyeitos" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-03-10" data-webestado="Activa">
               <td class="fw-bold text-dark">Agroyeitos</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Agricultura De Precisión</td>
@@ -377,8 +403,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agroyeitos/Videotestimonio_Agroyeitos.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agroyeitos/AgroyeitosFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.danielmelo.com.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Auravant" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04">
+          <tr data-solucion="Auravant" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04" data-webestado="Activa">
               <td class="fw-bold text-dark">Auravant</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Agricultura De Precisión</td>
@@ -390,8 +417,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Auravant/Testimonio_Auravant.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Auravant/AuravantFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.auravant.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Smartway" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-03-21">
+          <tr data-solucion="Smartway" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-03-21" data-webestado="Activa">
               <td class="fw-bold text-dark">Smartway</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Agricultura De Precisión</td>
@@ -403,8 +431,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Smartway/Testimonio_Smartway.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Smartway/Smartway_ficha_web.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.onsmartway.com/agro/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Ucrop.it" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-08-19">
+          <tr data-solucion="Ucrop.it" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-08-19" data-webestado="Inactiva">
               <td class="fw-bold text-dark">Ucrop.it</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Agricultura De Precisión</td>
@@ -416,8 +445,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Ucrop.it/Testimonio%20ucropit.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Ucrop.it/FichaWebUcropit.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://ucrop.it/es/inicio/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-inactiva" title="HTTP 404 (2026-12-09)"><i class="fa-solid fa-circle-xmark me-1"></i>Inactiva</span></td>
             </tr>
-          <tr data-solucion="CompassForest" data-cat="Vegetal Extensivo" data-subcat="Forestal" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04">
+          <tr data-solucion="CompassForest" data-cat="Vegetal Extensivo" data-subcat="Forestal" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04" data-webestado="Activa">
               <td class="fw-bold text-dark">CompassForest</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Forestal</td>
@@ -429,8 +459,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/CompassForest/TestimonioPabloCooper.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/CompassForest/CompassForestFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://compassforest.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Oryzativa" data-cat="Vegetal Extensivo" data-subcat="Arroz" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04">
+          <tr data-solucion="Oryzativa" data-cat="Vegetal Extensivo" data-subcat="Arroz" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04" data-webestado="Activa">
               <td class="fw-bold text-dark">Oryzativa</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Arroz</td>
@@ -442,8 +473,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Oryzativa/VideoOryzativa.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Oryzativa/OryzativaFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.oryzativa.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="BioGuardians" data-cat="Vegetal Extensivo" data-subcat="Monitoreo Fitosanitario" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2026-09-09">
+          <tr data-solucion="BioGuardians" data-cat="Vegetal Extensivo" data-subcat="Monitoreo Fitosanitario" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2026-09-09" data-webestado="Inactiva">
               <td class="fw-bold text-dark">BioGuardians</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Monitoreo Fitosanitario</td>
@@ -455,8 +487,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/BioGuardians/Testimonio_Bioguardians.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/BioGuardians/BioGuardians_FichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.bioguardiansuy.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-inactiva" title="HTTP 404 (2026-12-09)"><i class="fa-solid fa-circle-xmark me-1"></i>Inactiva</span></td>
             </tr>
-          <tr data-solucion="DeepAgro" data-cat="Vegetal Extensivo" data-subcat="Control De Aplicaciones" data-conv="Septiembre 2023" data-conv-val="202309" data-fecha="2025-09-10">
+          <tr data-solucion="DeepAgro" data-cat="Vegetal Extensivo" data-subcat="Control De Aplicaciones" data-conv="Septiembre 2023" data-conv-val="202309" data-fecha="2025-09-10" data-webestado="Activa">
               <td class="fw-bold text-dark">DeepAgro</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Control De Aplicaciones</td>
@@ -468,8 +501,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/DeepAgro/VideoValidacionDeepAgro.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/DeepAgro/Ficha%20Web%20DeepAgro.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.deepagro.com/es/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Baqueano" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04">
+          <tr data-solucion="Baqueano" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04" data-webestado="Activa">
               <td class="fw-bold text-dark">Baqueano</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Ganadería</td>
@@ -481,8 +515,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Baqueano/VideoBaqueano.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Baqueano/BaqueanoFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.baqueano.com.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Cattler" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-05-23">
+          <tr data-solucion="Cattler" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-05-23" data-webestado="Activa">
               <td class="fw-bold text-dark">Cattler</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Ganadería</td>
@@ -494,8 +529,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Cattler/VideoCattler.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Cattler/CattlerFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.cattler.com.ar/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Insights" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-11-28">
+          <tr data-solucion="Insights" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-11-28" data-webestado="Activa">
               <td class="fw-bold text-dark">Insights</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Ganadería</td>
@@ -507,8 +543,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Insights/Testimonio_Insights.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Insights/Ficha_web_Insights.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://insightsit.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Pastech" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2026-01-22">
+          <tr data-solucion="Pastech" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2026-01-22" data-webestado="Activa">
               <td class="fw-bold text-dark">Pastech</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Ganadería</td>
@@ -520,8 +557,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Pastech/Testimonio%20Pastech.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Pastech/PastechFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://pastech.com.ar/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="HerdVision" data-cat="Producción Animal" data-subcat="Lechería" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-11-17">
+          <tr data-solucion="HerdVision" data-cat="Producción Animal" data-subcat="Lechería" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-11-17" data-webestado="Activa">
               <td class="fw-bold text-dark">HerdVision</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Lechería</td>
@@ -533,8 +571,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/HerdVision/Testimonio_Herdvision.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/HerdVision/HerdvisionFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://herd.vision/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="SmaXtec" data-cat="Producción Animal" data-subcat="Lechería" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04">
+          <tr data-solucion="SmaXtec" data-cat="Producción Animal" data-subcat="Lechería" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04" data-webestado="Activa">
               <td class="fw-bold text-dark">SmaXtec</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Lechería</td>
@@ -546,8 +585,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/SmaXtec/Testimonio_SmaXtec.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/SmaXtec/SmaXtecFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://krebz.com.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="metaBix" data-cat="Producción Animal" data-subcat="Porcinos" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-12-02">
+          <tr data-solucion="metaBix" data-cat="Producción Animal" data-subcat="Porcinos" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-12-02" data-webestado="Activa">
               <td class="fw-bold text-dark">metaBix</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Porcinos</td>
@@ -559,8 +599,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/metaBix/Testimonio_metaBIX_porcinos.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/metaBix/Ficha_metaBIX_Porcinos.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://metabixbiotech.com/es/inicio" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="metaBix Avícola" data-cat="Producción Animal" data-subcat="Avicola" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2026-01-07">
+          <tr data-solucion="metaBix Avícola" data-cat="Producción Animal" data-subcat="Avicola" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2026-01-07" data-webestado="Activa">
               <td class="fw-bold text-dark">metaBix Avícola</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Avicola</td>
@@ -572,8 +613,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/metaBix_avicola/Testimonio_metaBIX_avicola.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/metaBix_avicola/Ficha_metaBIX_avicola.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://metabixbiotech.com/es/inicio" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Autolink" data-cat="Vegetal Intensivo" data-subcat="Riego" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-06-26">
+          <tr data-solucion="Autolink" data-cat="Vegetal Intensivo" data-subcat="Riego" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-06-26" data-webestado="Activa">
               <td class="fw-bold text-dark">Autolink</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Riego</td>
@@ -585,8 +627,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Autolink/Videotestimonio_Autolink.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Autolink/AutolinkFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://autolink.com.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Nettra_Riego" data-cat="Vegetal Intensivo" data-subcat="Riego" data-conv="Septiembre 2023" data-conv-val="202309" data-fecha="2025-08-08">
+          <tr data-solucion="Nettra_Riego" data-cat="Vegetal Intensivo" data-subcat="Riego" data-conv="Septiembre 2023" data-conv-val="202309" data-fecha="2025-08-08" data-webestado="Inactiva">
               <td class="fw-bold text-dark">Nettra_Riego</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Riego</td>
@@ -598,8 +641,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Nettra_Riego/Testimonio%20Nettra%20Riego.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Nettra_Riego/NettraFichaWebRiego.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://nettra.tech/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-inactiva" title="Error de conexión / DNS (2026-12-09)"><i class="fa-solid fa-circle-xmark me-1"></i>Inactiva</span></td>
             </tr>
-          <tr data-solucion="Wisflow" data-cat="Vegetal Intensivo" data-subcat="Riego" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04">
+          <tr data-solucion="Wisflow" data-cat="Vegetal Intensivo" data-subcat="Riego" data-conv="Abril 2024" data-conv-val="202404" data-fecha="2025-02-04" data-webestado="Activa">
               <td class="fw-bold text-dark">Wisflow</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Riego</td>
@@ -611,8 +655,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Wisflow/Video_Wisflow.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Wisflow/WisflowFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.wisflow.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="SensorData" data-cat="Vegetal Intensivo" data-subcat="Control De Aplicación" data-conv="Mayo 2025" data-conv-val="202505" data-fecha="2026-06-26">
+          <tr data-solucion="SensorData" data-cat="Vegetal Intensivo" data-subcat="Control De Aplicación" data-conv="Mayo 2025" data-conv-val="202505" data-fecha="2026-06-26" data-webestado="Inactiva">
               <td class="fw-bold text-dark">SensorData</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Control De Aplicación</td>
@@ -624,8 +669,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/SensorData/Testimonio%20SensorData.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/SensorData/ficha%20web%20SensorData.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://sensordata.com.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-inactiva" title="Timeout (>15s) (2026-12-09)"><i class="fa-solid fa-circle-xmark me-1"></i>Inactiva</span></td>
             </tr>
-          <tr data-solucion="Nettra" data-cat="Vegetal Intensivo" data-subcat="Hidroponia" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-02-04">
+          <tr data-solucion="Nettra" data-cat="Vegetal Intensivo" data-subcat="Hidroponia" data-conv="Octubre 2024" data-conv-val="202410" data-fecha="2025-02-04" data-webestado="Inactiva">
               <td class="fw-bold text-dark">Nettra</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Hidroponia</td>
@@ -637,8 +683,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Nettra/Nettra_Testimonio.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Nettra/NettraFichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://nettra.tech/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-inactiva" title="Error de conexión / DNS (2026-12-09)"><i class="fa-solid fa-circle-xmark me-1"></i>Inactiva</span></td>
             </tr>
-          <tr data-solucion="TGA" data-cat="Vegetal Intensivo" data-subcat="Gestión Predial" data-conv="Octubre 2025" data-conv-val="202510" data-fecha="2026-07-23">
+          <tr data-solucion="TGA" data-cat="Vegetal Intensivo" data-subcat="Gestión Predial" data-conv="Octubre 2025" data-conv-val="202510" data-fecha="2026-07-23" data-webestado="Activa">
               <td class="fw-bold text-dark">TGA</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Gestión Predial</td>
@@ -650,8 +697,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/TGA/entrevista%20tga.mp4" target="_blank" class="btn btn-action btn-video" title="Testimonio de Validación"><i class="fa-solid fa-video"></i> Video</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/TGA/TGA-ficha.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://tugestionagropecuaria.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Solagro" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="-" data-conv-val="0" data-fecha="2026-09-17">
+          <tr data-solucion="Solagro" data-cat="Vegetal Extensivo" data-subcat="Agricultura De Precisión" data-conv="-" data-conv-val="0" data-fecha="2026-09-17" data-webestado="Activa">
               <td class="fw-bold text-dark">Solagro</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Agricultura De Precisión</td>
@@ -663,8 +711,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Solagro/Testimonios_Solagro.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Solagro/Ficha_Solagro_Selenium.jpg" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://solagro.com.uy/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="DeepAgro Soja" data-cat="Vegetal Extensivo" data-subcat="Control De Aplicaciones" data-conv="Septiembre 2023" data-conv-val="202309" data-fecha="2026-10-15">
+          <tr data-solucion="DeepAgro Soja" data-cat="Vegetal Extensivo" data-subcat="Control De Aplicaciones" data-conv="Septiembre 2023" data-conv-val="202309" data-fecha="2026-10-15" data-webestado="Activa">
               <td class="fw-bold text-dark">DeepAgro Soja</td>
               <td><span class="badge-cat cat-vegetal-extensivo">Vegetal Extensivo</span></td>
               <td class="text-secondary small">Control De Aplicaciones</td>
@@ -676,8 +725,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/DeepAgro_Soja/Testimonio_DeepAgro.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/DeepAgro_Soja/Ficha_Web_DeepAgro_Soja.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.deepagro.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Wincampo" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="-" data-conv-val="0" data-fecha="2026-10-15">
+          <tr data-solucion="Wincampo" data-cat="Producción Animal" data-subcat="Ganadería" data-conv="-" data-conv-val="0" data-fecha="2026-10-15" data-webestado="Activa">
               <td class="fw-bold text-dark">Wincampo</td>
               <td><span class="badge-cat cat-producci-n-animal">Producción Animal</span></td>
               <td class="text-secondary small">Ganadería</td>
@@ -689,8 +739,9 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Wincampo/Testimonio_Wincampo.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Wincampo/Wincampo_FichaWeb.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://www.wincampo.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
-          <tr data-solucion="Tracestory" data-cat="Vegetal Intensivo" data-subcat="Gestión Predial" data-conv="-" data-conv-val="0" data-fecha="2026-11-16">
+          <tr data-solucion="Tracestory" data-cat="Vegetal Intensivo" data-subcat="Gestión Predial" data-conv="-" data-conv-val="0" data-fecha="2026-11-16" data-webestado="Activa">
               <td class="fw-bold text-dark">Tracestory</td>
               <td><span class="badge-cat cat-vegetal-intensivo">Vegetal Intensivo</span></td>
               <td class="text-secondary small">Gestión Predial</td>
@@ -702,6 +753,7 @@
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Tracestory/Testimonio_Tracestory.pdf" target="_blank" class="btn btn-action btn-pdf" title="Testimonio de Validación"><i class="fa-solid fa-file-pdf"></i> PDF</a></td>
               <td class="text-center"><a href="https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Tracestory/Tracestory_Ficha_web.png" target="_blank" class="btn btn-action btn-ficha" title="Ficha Gráfica"><i class="fa-solid fa-image"></i> Ficha</a></td>
               <td class="text-center"><a href="https://tracestory.com/" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a></td>
+              <td class="text-center"><span class="badge-web-status web-activa" title="HTTP 200 (2026-12-09)"><i class="fa-solid fa-circle-check me-1"></i>Activa</span></td>
             </tr>
           </tbody>
         </table>
@@ -709,7 +761,7 @@
     </div>
     
     <footer class="text-center text-muted small mt-4">
-      Catálogo INIA Converge | Actualizado al 08/12/2026.
+      Catálogo INIA Converge | Actualizado al 09/12/2026.
     </footer>
   </div>
 

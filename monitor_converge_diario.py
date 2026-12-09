@@ -17,10 +17,16 @@ import os
 import sys
 import json
 import re
+import html
+import ssl
+import smtplib
 import unicodedata
 import subprocess
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from urllib.parse import urljoin, unquote, urlparse
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from email.utils import parsedate_to_datetime
 import requests
 from bs4 import BeautifulSoup
@@ -35,6 +41,7 @@ JSON_FILE = os.path.join(BASE_DIR, "soluciones_inia_converge.json")
 BASE_JSON_FILE = os.path.join(BASE_DIR, "soluciones_converge_fechas_completas.json")
 LOG_FILE = os.path.join(BASE_DIR, "monitor_converge.log")
 PORTAL_URL = "https://inia.uy/Converge"
+ALERT_RECIPIENTS = ["elpablogomez@gmail.com", "alutenberg@inia.org.uy"]
 
 HEADERS = {
     "User-Agent": (
@@ -349,6 +356,162 @@ def extract_solution_details(session: requests.Session, sol_info: dict) -> dict:
 
     return item
 
+
+def check_single_website(item: dict) -> dict:
+    """Verifica si el sitio web de una solución responde correctamente."""
+    solucion = item.get("solucion", "Desconocida")
+    url = (item.get("pagina_web") or "").strip()
+    if not url or url == "-":
+        return {"solucion": solucion, "url": "-", "estado": "Sin web", "detalle": "No registrada"}
+
+    def _classify_status(code: int) -> tuple[str, str]:
+        if 200 <= code < 400:
+            return "Activa", f"HTTP {code}"
+        if code in (403, 429):
+            return "Bloqueo WAF", f"HTTP {code} (protección anti-bot)"
+        return "Inactiva", f"HTTP {code}"
+
+    try:
+        resp = requests.head(url, headers=HEADERS, timeout=15, allow_redirects=True)
+        if resp.status_code in (403, 405, 406, 501) or resp.status_code >= 400:
+            resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True, stream=True)
+            resp.close()
+        estado, detalle = _classify_status(resp.status_code)
+    except requests.exceptions.SSLError:
+        estado, detalle = "Inactiva", "Error SSL / certificado"
+    except requests.exceptions.Timeout:
+        estado, detalle = "Inactiva", "Timeout (>15s)"
+    except requests.exceptions.ConnectionError:
+        estado, detalle = "Inactiva", "Error de conexión / DNS"
+    except Exception as exc:
+        estado, detalle = "Inactiva", str(exc)[:120]
+
+    return {"solucion": solucion, "url": url, "estado": estado, "detalle": detalle}
+
+
+def check_company_websites(known_data: list) -> tuple[list[dict], bool]:
+    """Comprueba en paralelo el estado de los sitios web registrados en el catálogo."""
+    log("Verificando estado de los sitios web de las empresas...")
+    results_by_idx = {}
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        future_map = {executor.submit(check_single_website, item): idx for idx, item in enumerate(known_data)}
+        for future in as_completed(future_map):
+            idx = future_map[future]
+            try:
+                results_by_idx[idx] = future.result()
+            except Exception as exc:
+                item = known_data[idx]
+                results_by_idx[idx] = {
+                    "solucion": item.get("solucion", "Desconocida"),
+                    "url": item.get("pagina_web", "-"),
+                    "estado": "Inactiva",
+                    "detalle": str(exc)[:120],
+                }
+
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    inactive_items = []
+    state_changed = False
+
+    for idx, item in enumerate(known_data):
+        res = results_by_idx[idx]
+        prev_estado = item.get("web_estado")
+        new_estado = res["estado"]
+        new_detalle = res["detalle"]
+
+        if prev_estado != new_estado or item.get("web_detalle") != new_detalle or not item.get("web_ultimo_chequeo"):
+            item["web_estado"] = new_estado
+            item["web_detalle"] = new_detalle
+            item["web_ultimo_chequeo"] = today_str
+            state_changed = True
+
+        if new_estado == "Inactiva":
+            inactive_items.append({
+                "solucion": item.get("solucion", "Desconocida"),
+                "url": res["url"],
+                "detalle": new_detalle,
+                "url_inia": item.get("url_inia", "-"),
+            })
+            log(f"  [WEB INACTIVA] {item.get('solucion')}: {res['url']} ({new_detalle})")
+        elif new_estado == "Bloqueo WAF":
+            log(f"  [AVISO WAF] {item.get('solucion')}: {res['url']} ({new_detalle})")
+
+    log(f"Chequeo de sitios finalizado: {len(inactive_items)} web(s) inactiva(s) detectada(s).")
+    return inactive_items, state_changed
+
+
+def send_dead_links_alert(inactive_items: list):
+    """Envía un correo HTML con el listado de webs inactivas vía SMTP de Gmail."""
+    if not inactive_items:
+        return
+
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_APP_PASSWORD", "").strip()
+    if not smtp_user or not smtp_pass:
+        log("[Alerta Email] SMTP_USER o SMTP_APP_PASSWORD no configurados; se omite envío de correo.")
+        return
+
+    fecha_hoy = datetime.now().strftime("%d/%m/%Y")
+    subject = f"[INIA Converge] Alerta: {len(inactive_items)} web(s) de empresas no activas ({fecha_hoy})"
+
+    rows_html = ""
+    plain_lines = [f"Se detectaron {len(inactive_items)} sitio(s) web no activos en INIA Converge ({fecha_hoy}):\n"]
+    for it in inactive_items:
+        sol_esc = html.escape(it["solucion"])
+        url_esc = html.escape(it["url"])
+        det_esc = html.escape(it["detalle"])
+        inia_esc = html.escape(it["url_inia"])
+        rows_html += (
+            f"<tr>"
+            f"<td style='padding:8px;border:1px solid #cbd5e1;'><strong>{sol_esc}</strong></td>"
+            f"<td style='padding:8px;border:1px solid #cbd5e1;'><a href='{url_esc}'>{url_esc}</a></td>"
+            f"<td style='padding:8px;border:1px solid #cbd5e1;color:#b91c1c;'>{det_esc}</td>"
+            f"<td style='padding:8px;border:1px solid #cbd5e1;'><a href='{inia_esc}'>Ficha INIA</a></td>"
+            f"</tr>"
+        )
+        plain_lines.append(f"- {it['solucion']}: {it['url']} ({it['detalle']}) | Ficha INIA: {it['url_inia']}")
+
+    html_body = f"""
+    <html>
+      <body style="font-family: Arial, sans-serif; color: #1e293b;">
+        <h3 style="color: #134e2c;">INIA Converge — Alerta de Sitios Web No Activos</h3>
+        <p>El monitor automático detectó <strong>{len(inactive_items)}</strong> sitio(s) web que no respondieron correctamente al {fecha_hoy}:</p>
+        <table style="border-collapse: collapse; width: 100%; max-width: 820px; font-size: 14px;">
+          <thead>
+            <tr style="background-color: #1a472a; color: #ffffff;">
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Solución / Empresa</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">URL Registrada</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Motivo</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Ficha INIA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows_html}
+          </tbody>
+        </table>
+        <p style="font-size: 12px; color: #64748b; margin-top: 16px;">
+          Enviado automáticamente por el workflow de actualización de INIA Converge en GitHub Actions.
+        </p>
+      </body>
+    </html>
+    """
+
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = smtp_user
+    msg["To"] = ", ".join(ALERT_RECIPIENTS)
+    msg.attach(MIMEText("\n".join(plain_lines), "plain", "utf-8"))
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+    try:
+        context = ssl.create_default_context()
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
+            server.starttls(context=context)
+            server.login(smtp_user, smtp_pass)
+            server.sendmail(smtp_user, ALERT_RECIPIENTS, msg.as_string())
+        log(f"[Alerta Email] Correo enviado exitosamente a {', '.join(ALERT_RECIPIENTS)}.")
+    except Exception as exc:
+        log(f"[Alerta Email] Error al enviar correo SMTP: {exc}")
+
 def check_new_solutions():
     log("=== Iniciando Verificación Automática de INIA Converge ===")
     known_data = get_known_data()
@@ -395,11 +558,6 @@ def check_new_solutions():
         elif url_key not in known_urls:
             nuevas.append(info)
 
-    if not nuevas and not cambios_detectados:
-        log(f"Verificación finalizada: no hay novedades ni cambios en la web (Total: {len(known_data)}).")
-        subprocess.run([sys.executable, os.path.join(BASE_DIR, "generar_catalogo_completo_con_pdf.py")], cwd=BASE_DIR)
-        return
-
     if nuevas:
         log(f"¡ALERTA! Se detectaron {len(nuevas)} solución(es) NUEVA(S) en el portal:")
         for n in nuevas:
@@ -410,6 +568,15 @@ def check_new_solutions():
 
     if cambios_detectados:
         log("Se aplicaron actualizaciones de sellos reubicados en la base local.")
+
+    inactive_items, web_state_changed = check_company_websites(known_data)
+    if inactive_items:
+        send_dead_links_alert(inactive_items)
+
+    if not nuevas and not cambios_detectados and not web_state_changed:
+        log(f"Verificación finalizada: no hay novedades ni cambios en la web (Total: {len(known_data)}).")
+        subprocess.run([sys.executable, os.path.join(BASE_DIR, "generar_catalogo_completo_con_pdf.py")], cwd=BASE_DIR)
+        return
 
     # Guardar en BASE_JSON_FILE y JSON_FILE
     with open(BASE_JSON_FILE, "w", encoding="utf-8") as f:

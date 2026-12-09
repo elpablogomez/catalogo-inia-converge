@@ -14,7 +14,10 @@
     "pagina_web": "https://agritechnovation.lat/",
     "fecha_publicacion_web": "2025-02-21",
     "evidencia_correo": "Carlos Schiavi (2025-02-21 18:54): 'Va el link al informe. Ahora hasta el 05 de marzo estaré de licencia...'",
-    "fecha_testimonio": "2025-03-10"
+    "fecha_testimonio": "2025-03-10",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -31,7 +34,10 @@
     "pagina_web": "https://www.danielmelo.com.uy/",
     "fecha_publicacion_web": "2025-03-10",
     "evidencia_correo": "Carlos Schiavi (2025-03-10 12:17): 'Bueno, quedó subido el material que mandaste de Agroyeitos'",
-    "fecha_testimonio": "2025-05-06"
+    "fecha_testimonio": "2025-05-06",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -48,7 +54,10 @@
     "pagina_web": "https://www.auravant.com/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Ariel Lutenberg (2025-02-04 13:50): '¡Sí! ¡Genial! Quedó perfecto! Gracias!'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -65,7 +74,10 @@
     "pagina_web": "https://www.onsmartway.com/agro/",
     "fecha_publicacion_web": "2025-03-21",
     "evidencia_correo": "Carlos Schiavi (2025-03-21 10:04): 'Bueno, quedó publicada la solución de Smartway'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -82,7 +94,10 @@
     "pagina_web": "https://ucrop.it/es/inicio/",
     "fecha_publicacion_web": "2025-08-19",
     "evidencia_correo": "Carlos Schiavi (2025-08-19 10:22): 'Bueno, quedó el reporte con el link...'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Inactiva",
+    "web_detalle": "HTTP 404",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -99,7 +114,10 @@
     "pagina_web": "https://compassforest.com/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 10:50): 'Creo que quedó todo lo que estaba propuesto en el mensaje de Ariel'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -116,7 +134,10 @@
     "pagina_web": "https://www.oryzativa.com/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 11:52): 'Quedó subido el video'",
-    "fecha_testimonio": "2025-02-04"
+    "fecha_testimonio": "2025-02-04",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -133,7 +154,10 @@
     "pagina_web": "https://www.bioguardiansuy.com/",
     "fecha_publicacion_web": "2026-09-09",
     "evidencia_correo": "Ariel Lutenberg (2026-09-09 13:28): '¡Genial! Quedó perfecto, Carlos. Muchas gracias. Ahora mismo le notifico a la empresa.'",
-    "fecha_testimonio": "2026-09-09"
+    "fecha_testimonio": "2026-09-09",
+    "web_estado": "Inactiva",
+    "web_detalle": "HTTP 404",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -150,7 +174,10 @@
     "pagina_web": "https://www.deepagro.com/es/",
     "fecha_publicacion_web": "2025-09-10",
     "evidencia_correo": "Carlos Schiavi (2025-09-10 11:56): 'Bien, según entiendo, habría quedado todo listo. Abrazo!'",
-    "fecha_testimonio": "2025-11-05"
+    "fecha_testimonio": "2025-11-05",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -167,7 +194,10 @@
     "pagina_web": "https://www.baqueano.com.uy/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 15:24): 'Este también quedó pronto (video de Baqueano)'",
-    "fecha_testimonio": "2025-02-04"
+    "fecha_testimonio": "2025-02-04",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -184,7 +214,10 @@
     "pagina_web": "https://www.cattler.com.ar/",
     "fecha_publicacion_web": "2025-05-23",
     "evidencia_correo": "Carlos Schiavi (2025-05-23 17:57): 'Bue… ahí quedó: https://inia.uy/Converge/Producción-animal/Ganadería/Cattler'",
-    "fecha_testimonio": "2025-05-23"
+    "fecha_testimonio": "2025-05-23",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -201,7 +234,10 @@
     "pagina_web": "https://insightsit.com/",
     "fecha_publicacion_web": "2025-11-28",
     "evidencia_correo": "Carlos Schiavi (2025-11-28 11:29): 'Ahí quedó publicado lo que enviaste...'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -218,7 +254,10 @@
     "pagina_web": "https://pastech.com.ar/",
     "fecha_publicacion_web": "2026-01-22",
     "evidencia_correo": "Carlos Schiavi (2026-01-22 13:01): 'Creo que quedó todo... quedó listo. Hasta la próxima.'",
-    "fecha_testimonio": "2026-01-22"
+    "fecha_testimonio": "2026-01-22",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -235,7 +274,10 @@
     "pagina_web": "https://herd.vision/",
     "fecha_publicacion_web": "2025-11-17",
     "evidencia_correo": "Carlos Schiavi (2025-11-17 13:33): 'Ya quedó todo publicado...'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -252,7 +294,10 @@
     "pagina_web": "https://krebz.com.uy/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 10:50): 'Creo que quedó todo lo que estaba propuesto'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -269,7 +314,10 @@
     "pagina_web": "https://metabixbiotech.com/es/inicio",
     "fecha_publicacion_web": "2025-12-02",
     "evidencia_correo": "Carlos Schiavi (2025-12-02 13:09): 'Bueno, ahí quedó una primera aproximación...'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -286,7 +334,10 @@
     "pagina_web": "https://metabixbiotech.com/es/inicio",
     "fecha_publicacion_web": "2026-01-07",
     "evidencia_correo": "Carlos Schiavi (2026-01-07 18:45): 'Ahora sí. Revisa de nuevo por las dudas. Abrazo!!'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -303,7 +354,10 @@
     "pagina_web": "https://autolink.com.uy/",
     "fecha_publicacion_web": "2025-06-26",
     "evidencia_correo": "Carlos Schiavi (2025-06-26 11:57): 'Ya quedó incorporada la nueva página...'",
-    "fecha_testimonio": "2025-06-26"
+    "fecha_testimonio": "2025-06-26",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -320,7 +374,10 @@
     "pagina_web": "https://nettra.tech/",
     "fecha_publicacion_web": "2025-08-08",
     "evidencia_correo": "Carlos Schiavi (2025-08-08 18:16): 'Perfecto! Ya quedó el informe también. Buen finde!!'",
-    "fecha_testimonio": "2026-01-19"
+    "fecha_testimonio": "2026-01-19",
+    "web_estado": "Inactiva",
+    "web_detalle": "Error de conexión / DNS",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -337,7 +394,10 @@
     "pagina_web": "https://www.wisflow.uy/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 10:50): 'Creo que quedó todo lo que estaba propuesto'",
-    "fecha_testimonio": "2025-02-04"
+    "fecha_testimonio": "2025-02-04",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -354,7 +414,10 @@
     "pagina_web": "https://sensordata.com.uy/",
     "fecha_publicacion_web": "2026-06-26",
     "evidencia_correo": "Carlos Schiavi (2026-06-26 13:40): 'Creo que quedó todo... Bien, ahí quedó reordenado. Buen finde.'",
-    "fecha_testimonio": "2026-06-26"
+    "fecha_testimonio": "2026-06-26",
+    "web_estado": "Inactiva",
+    "web_detalle": "Timeout (>15s)",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -371,7 +434,10 @@
     "pagina_web": "https://nettra.tech/",
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 14:27): 'Listo!'",
-    "fecha_testimonio": "2025-02-04"
+    "fecha_testimonio": "2025-02-04",
+    "web_estado": "Inactiva",
+    "web_detalle": "Error de conexión / DNS",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -388,7 +454,10 @@
     "pagina_web": "https://tugestionagropecuaria.com/",
     "fecha_publicacion_web": "2026-07-23",
     "evidencia_correo": "Carlos Schiavi (2026-07-23 12:12): 'Quedó subida la ficha de TGA. Lo que tendrían que editar en el reporte...'",
-    "fecha_testimonio": "2026-07-23"
+    "fecha_testimonio": "2026-07-23",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -406,7 +475,10 @@
     "fecha_publicacion_web": "2026-09-17",
     "evidencia_correo": "-",
     "fecha_testimonio": "2026-09-17",
-    "convocatoria_postulacion": "-"
+    "convocatoria_postulacion": "-",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Extensivo",
@@ -424,7 +496,10 @@
     "fecha_publicacion_web": "2026-10-15",
     "evidencia_correo": "-",
     "fecha_testimonio": "2026-10-15",
-    "convocatoria_postulacion": "Septiembre 2023"
+    "convocatoria_postulacion": "Septiembre 2023",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Producción Animal",
@@ -442,7 +517,10 @@
     "fecha_publicacion_web": "2026-10-15",
     "evidencia_correo": "-",
     "fecha_testimonio": "2026-10-15",
-    "convocatoria_postulacion": "-"
+    "convocatoria_postulacion": "-",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   },
   {
     "categoria": "Vegetal Intensivo",
@@ -460,6 +538,9 @@
     "fecha_publicacion_web": "2026-11-16",
     "evidencia_correo": "-",
     "fecha_testimonio": "2026-11-16",
-    "convocatoria_postulacion": "-"
+    "convocatoria_postulacion": "-",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-09"
   }
 ]

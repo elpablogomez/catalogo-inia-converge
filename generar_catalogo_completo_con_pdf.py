@@ -106,7 +106,8 @@ with open(os.path.join(BASE_DIR, 'soluciones_inia_converge.csv'), 'w', newline='
         "URL Testimonio Validación",
         "Tipo Testimonio",
         "URL Ficha Gráfica",
-        "URL Sitio Web Oficial"
+        "URL Sitio Web Oficial",
+        "Estado Web"
     ])
     for item in items:
         writer.writerow([
@@ -123,7 +124,8 @@ with open(os.path.join(BASE_DIR, 'soluciones_inia_converge.csv'), 'w', newline='
             item["testimonio_validacion"],
             item["tipo_testimonio"],
             item["ficha_grafica"],
-            item["pagina_web"]
+            item["pagina_web"],
+            item.get("web_estado", "Sin verificar")
         ])
 
 # 4. Guardar Excel profesional
@@ -144,7 +146,8 @@ headers = [
     "Informe Detallado",
     "Testimonio",
     "Ficha Gráfica",
-    "Web Oficial"
+    "Web Oficial",
+    "Estado Web"
 ]
 
 header_fill = PatternFill(start_color="1A472A", end_color="1A472A", fill_type="solid")
@@ -203,6 +206,19 @@ for row_idx, item in enumerate(items, start=2):
     set_link(10, item["testimonio_validacion"], f"Testimonio ({item['tipo_testimonio']})")
     set_link(11, item["ficha_grafica"], "Ficha Gráfica")
     set_link(12, item["pagina_web"], "Web Oficial")
+
+    web_estado = item.get("web_estado", "Sin verificar")
+    c_est = ws.cell(row=row_idx, column=13, value=web_estado)
+    c_est.alignment = Alignment(horizontal="center", vertical="center")
+    c_est.border = thin_border
+    if web_estado == "Activa":
+        c_est.font = Font(name="Segoe UI", size=10, bold=True, color="15803D")
+    elif web_estado == "Inactiva":
+        c_est.font = Font(name="Segoe UI", size=10, bold=True, color="B91C1C")
+    elif web_estado == "Bloqueo WAF":
+        c_est.font = Font(name="Segoe UI", size=10, bold=True, color="B45309")
+    else:
+        c_est.font = data_font
     
     for col_idx in range(1, len(headers) + 1):
         c = ws.cell(row=row_idx, column=col_idx)
@@ -226,7 +242,8 @@ col_widths = {
     9: 18, # Informe Detallado
     10: 18,# Testimonio
     11: 15,# Ficha Gráfica
-    12: 16 # Web
+    12: 16,# Web
+    13: 15 # Estado Web
 }
 for col_idx, width in col_widths.items():
     ws.column_dimensions[get_column_letter(col_idx)].width = width
@@ -324,7 +341,13 @@ def generar_pdf(dataset, filename=None):
         rep_p = Paragraph(f'<a href="{item["reporte_verificacion"]}">PDF</a>', link_style) if item["reporte_verificacion"] else Paragraph("-", cell_style)
         det_p = Paragraph(f'<a href="{item["informe_detallado"]}">Extendido</a>', link_style) if item["informe_detallado"] else Paragraph("-", cell_style)
         test_p = Paragraph(f'<a href="{item["testimonio_validacion"]}">{item["tipo_testimonio"]}</a>', link_style) if item["testimonio_validacion"] else Paragraph("-", cell_style)
-        web_p = Paragraph(f'<a href="{item["pagina_web"]}">Sitio</a>', link_style) if item["pagina_web"] else Paragraph("-", cell_style)
+        if item["pagina_web"] and item["pagina_web"] != "-":
+            if item.get("web_estado") == "Inactiva":
+                web_p = Paragraph(f'<a href="{item["pagina_web"]}" color="#b91c1c">Sitio (Caída)</a>', link_style)
+            else:
+                web_p = Paragraph(f'<a href="{item["pagina_web"]}">Sitio</a>', link_style)
+        else:
+            web_p = Paragraph("-", cell_style)
         
         table_data.append([
             Paragraph(item["solucion"], cell_bold),
@@ -522,6 +545,30 @@ html_content = f"""<!DOCTYPE html>
       display: inline-block;
       white-space: nowrap;
     }}
+    .badge-web-status {{
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      display: inline-block;
+      white-space: nowrap;
+    }}
+    .web-activa {{
+      background-color: #dcfce7;
+      color: #15803d;
+    }}
+    .web-inactiva {{
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }}
+    .web-waf {{
+      background-color: #fef3c7;
+      color: #92400e;
+    }}
+    .web-desconocido {{
+      background-color: #f1f5f9;
+      color: #64748b;
+    }}
     .periodo-box {{
       font-size: 0.75rem;
       line-height: 1.25;
@@ -709,6 +756,7 @@ html_content = f"""<!DOCTYPE html>
               <th style="min-width: 70px; text-align: center;">Testimonio</th>
               <th style="min-width: 60px; text-align: center;">Ficha</th>
               <th style="min-width: 60px; text-align: center;">Web</th>
+              <th class="sortable text-center" data-sort-key="webestado" style="min-width: 90px;">Estado Web <i class="fa-solid fa-sort sort-icon"></i></th>
             </tr>
           </thead>
           <tbody>
@@ -762,12 +810,26 @@ for item in items:
         ficha_btn = '<span class="text-muted small">-</span>'
         
     # Web oficial
-    if item["pagina_web"]:
+    if item["pagina_web"] and item["pagina_web"] != "-":
         web_btn = f'<a href="{item["pagina_web"]}" target="_blank" class="btn btn-action btn-web" title="Sitio Web Oficial"><i class="fa-solid fa-globe"></i> Web</a>'
     else:
         web_btn = '<span class="text-muted small">-</span>'
 
-    html_content += f"""          <tr data-solucion="{item['solucion']}" data-cat="{item['categoria']}" data-subcat="{item['subcategoria']}" data-conv="{item['convocatoria_postulacion']}" data-conv-val="{conv_val}" data-fecha="{item['fecha_publicacion_web']}">
+    # Estado Web
+    web_estado = item.get("web_estado", "Sin verificar")
+    web_detalle = item.get("web_detalle", "")
+    web_fecha = item.get("web_ultimo_chequeo", "")
+    tooltip_est = f"{web_detalle} ({web_fecha})".strip() if (web_detalle or web_fecha) else "Sin verificar"
+    if web_estado == "Activa":
+        estado_html = f'<span class="badge-web-status web-activa" title="{tooltip_est}"><i class="fa-solid fa-circle-check me-1"></i>Activa</span>'
+    elif web_estado == "Inactiva":
+        estado_html = f'<span class="badge-web-status web-inactiva" title="{tooltip_est}"><i class="fa-solid fa-circle-xmark me-1"></i>Inactiva</span>'
+    elif web_estado == "Bloqueo WAF":
+        estado_html = f'<span class="badge-web-status web-waf" title="{tooltip_est}"><i class="fa-solid fa-shield-halved me-1"></i>WAF</span>'
+    else:
+        estado_html = f'<span class="badge-web-status web-desconocido" title="{tooltip_est}">{web_estado}</span>'
+
+    html_content += f"""          <tr data-solucion="{item['solucion']}" data-cat="{item['categoria']}" data-subcat="{item['subcategoria']}" data-conv="{item['convocatoria_postulacion']}" data-conv-val="{conv_val}" data-fecha="{item['fecha_publicacion_web']}" data-webestado="{web_estado}">
               <td class="fw-bold text-dark">{item['solucion']}</td>
               <td><span class="badge-cat {cat_class}">{item['categoria']}</span></td>
               <td class="text-secondary small">{item['subcategoria']}</td>
@@ -779,6 +841,7 @@ for item in items:
               <td class="text-center">{valid_btn}</td>
               <td class="text-center">{ficha_btn}</td>
               <td class="text-center">{web_btn}</td>
+              <td class="text-center">{estado_html}</td>
             </tr>
 """
 
