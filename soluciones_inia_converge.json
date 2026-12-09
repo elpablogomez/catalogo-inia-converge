@@ -393,8 +393,8 @@
     "fecha_publicacion_web": "2025-08-08",
     "evidencia_correo": "Carlos Schiavi (2025-08-08 18:16): 'Perfecto! Ya quedó el informe también. Buen finde!!'",
     "fecha_testimonio": "2026-01-19",
-    "web_estado": "Inactiva",
-    "web_detalle": "Error de conexión / DNS",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
     "web_ultimo_chequeo": "2026-12-09",
     "convocatoria_postulacion": "Septiembre 2023"
   },
@@ -456,8 +456,8 @@
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 14:27): 'Listo!'",
     "fecha_testimonio": "2025-02-04",
-    "web_estado": "Inactiva",
-    "web_detalle": "Error de conexión / DNS",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
     "web_ultimo_chequeo": "2026-12-09",
     "convocatoria_postulacion": "Octubre 2024"
   },
