@@ -565,5 +565,26 @@
     "web_estado": "Activa",
     "web_detalle": "HTTP 200",
     "web_ultimo_chequeo": "2026-12-09"
+  },
+  {
+    "categoria": "Vegetal Extensivo",
+    "subcategoria": "Riego",
+    "solucion": "Agrow",
+    "fecha_publicacion": "2026-12-11",
+    "periodo_evaluacion": "Campaña agrícola 2025–2026 (Estancia Itatí, Paysandú, Uruguay)",
+    "url_inia": "https://www.inia.uy/Converge/vegetal-extensivo/riego/Agrow",
+    "reporte_verificacion": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agrow/Reporte_Agrow.pdf",
+    "informe_detallado": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agrow/Informe_Agrow.pdf",
+    "testimonio_validacion": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agrow/Testimonio_Agrow.pdf",
+    "tipo_testimonio": "PDF",
+    "ficha_grafica": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Agrow/Ficha_Agrow_Irrigation.png",
+    "pagina_web": "https://agrowanalytics.com/",
+    "fecha_publicacion_web": "2026-12-11",
+    "evidencia_correo": "-",
+    "fecha_testimonio": "2026-12-11",
+    "convocatoria_postulacion": "-",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-11"
   }
 ]
