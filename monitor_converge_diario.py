@@ -24,7 +24,7 @@ import unicodedata
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
-from urllib.parse import urljoin, unquote, urlparse
+from urllib.parse import urljoin, unquote, urlparse, urlsplit, urlunsplit
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import parsedate_to_datetime
@@ -101,6 +101,16 @@ def log(msg: str):
 def normalize_name(s: str) -> str:
     s = unicodedata.normalize("NFKD", str(s)).encode("ASCII", "ignore").decode()
     return re.sub(r"[\s\-_]+", "", s).lower()
+
+def strip_accents(s: str) -> str:
+    return unicodedata.normalize("NFKD", str(s)).encode("ASCII", "ignore").decode().lower()
+
+def clean_resource_url(u: str) -> str:
+    if not u or u.strip() == "-":
+        return "-"
+    p = urlsplit(u.strip())
+    path = re.sub(r"/+", "/", p.path).replace(" ", "%20")
+    return urlunsplit((p.scheme, p.netloc, path, p.query, p.fragment))
 
 def get_known_data():
     target = BASE_JSON_FILE if os.path.exists(BASE_JSON_FILE) else JSON_FILE
@@ -230,92 +240,105 @@ def crawl_portal(session: requests.Session):
 
     return solutions
 
-def extract_solution_details(session: requests.Session, sol_info: dict) -> dict:
-    url = sol_info["url"]
-    name = sol_info["name"]
-    log(f"Extrayendo información detallada para nueva solución: {name} ({url})")
+def parse_solution_page_html(html_text: str, url: str, sol_slug: str) -> dict:
+    """Extrae los enlaces y recursos visibles directamente en el HTML de una ficha de INIA Converge."""
+    soup = BeautifulSoup(html_text, "html.parser")
 
-    resp = session.get(url, timeout=25)
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    # Intentar obtener el nombre comercial formateado a partir de los atributos alt de imágenes
-    display_name = name
+    display_name = sol_slug
     for img in soup.find_all("img"):
         alt = img.get("alt", "").strip()
-        if alt and normalize_name(alt) == normalize_name(name):
+        if alt and normalize_name(alt) == normalize_name(sol_slug):
             display_name = alt
             break
 
-    item = {
-        "categoria": format_category(sol_info["raw_cat"]),
-        "subcategoria": format_subcategory(sol_info["raw_subcat"]),
-        "solucion": display_name,
-        "fecha_publicacion": "-",
-        "periodo_evaluacion": "-",
-        "url_inia": url,
+    parsed = {
+        "display_name": display_name,
         "reporte_verificacion": "-",
         "informe_detallado": "-",
         "testimonio_validacion": "-",
         "tipo_testimonio": "-",
         "ficha_grafica": "-",
         "pagina_web": "-",
-        "fecha_publicacion_web": "-",
-        "evidencia_correo": "-",
-        "fecha_testimonio": "-",
-        "convocatoria_postulacion": "-"
     }
 
-    # Buscar enlaces a recursos
-    for a in soup.find_all("a", href=True):
-        href = urljoin(url, a["href"])
-        text = a.get_text(strip=True).lower()
-        href_lower = href.lower()
-        file_name = os.path.basename(urlparse(href).path).lower()
+    inia_social = [
+        "facebook.com/inia", "twitter.com/inia", "x.com/inia",
+        "youtube.com/user/inia", "youtube.com/@inia",
+        "instagram.com/inia", "linkedin.com/company/inia",
+    ]
+    fallback_ext_links = []
 
-        if any(ign in href_lower for ign in ["facebook", "twitter", "youtube.com", "instagram", "linkedin"]):
+    for a in soup.find_all("a", href=True):
+        raw_href = a["href"].strip()
+        if not raw_href or raw_href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        href = clean_resource_url(urljoin(url, raw_href))
+        text = strip_accents(a.get_text(strip=True))
+        href_lower = href.lower()
+        file_name = unquote(os.path.basename(urlparse(href).path)).lower()
+
+        if any(ign in href_lower for ign in inia_social):
             continue
 
-        if ("testimonio" in file_name or "video" in file_name or "testimonio" in text) and any(ext in file_name for ext in [".pdf", ".mp4", "youtu"]):
-            item["testimonio_validacion"] = href
-            item["tipo_testimonio"] = "Video" if (".mp4" in file_name or "youtu" in href_lower) else "PDF"
+        if ("testimonio" in file_name or "video" in file_name or "testimonio" in text) and (
+            any(ext in file_name for ext in [".pdf", ".mp4"]) or "youtu" in href_lower
+        ):
+            parsed["testimonio_validacion"] = href
+            parsed["tipo_testimonio"] = "Video" if (".mp4" in file_name or "youtu" in href_lower) else "PDF"
         elif ("informe" in file_name or "detallado" in text) and file_name.endswith(".pdf"):
-            item["informe_detallado"] = href
+            parsed["informe_detallado"] = href
         elif ("reporte" in file_name or "reporte" in text) and file_name.endswith(".pdf"):
-            item["reporte_verificacion"] = href
-        elif "pagina web" in text or "sitio web" in text or (name.lower() in href_lower and "inia.uy" not in href_lower):
-            item["pagina_web"] = href
+            parsed["reporte_verificacion"] = href
+        elif "pagina web" in text or "sitio web" in text:
+            parsed["pagina_web"] = href
+        elif sol_slug.lower() in href_lower and "inia.uy" not in href_lower and not any(
+            s in href_lower for s in ["facebook", "twitter", "x.com", "youtube", "youtu.be", "instagram", "linkedin"]
+        ):
+            fallback_ext_links.append(href)
 
-    # Buscar ficha gráfica en imágenes
+    if parsed["pagina_web"] == "-" and fallback_ext_links:
+        parsed["pagina_web"] = fallback_ext_links[0]
+
     for img in soup.find_all("img"):
-        src = img.get("src", "")
-        if any(term in src.lower() for term in ["ficha", name.lower(), "paginasproductos"]):
-            item["ficha_grafica"] = urljoin(url, src)
+        src = img.get("src", "").strip()
+        if src and any(term in unquote(src).lower() for term in ["ficha", sol_slug.lower(), "paginasproductos"]):
+            parsed["ficha_grafica"] = clean_resource_url(urljoin(url, src))
             break
 
-    # Si no se encontró informe detallado explícito, probar patrón estándar en servidor
-    if item["informe_detallado"] == "-":
-        for cand_name in [f"Informe_{name}.pdf", f"Informe%20{name}.pdf"]:
-            candidate = f"https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/{name}/{cand_name}"
+    return parsed
+
+
+def enrich_report_metadata(
+    session: requests.Session,
+    item: dict,
+    sol_slug: str,
+    refresh_report: bool = True,
+    refresh_testimonio: bool = True,
+):
+    """Completa informe detallado, fechas HTTP Last-Modified y período de evaluación desde los PDFs."""
+    if refresh_report and item["informe_detallado"] == "-":
+        for cand_name in [f"Informe_{sol_slug}.pdf", f"Informe%20{sol_slug}.pdf"]:
+            candidate = f"https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/{sol_slug}/{cand_name}"
             try:
                 head_cand = session.head(candidate, timeout=10)
                 if head_cand.status_code == 200:
-                    item["informe_detallado"] = candidate
+                    item["informe_detallado"] = clean_resource_url(candidate)
                     break
             except Exception:
                 pass
 
-    # Inferencia de fechas mediante HTTP Last-Modified
-    if item["reporte_verificacion"] != "-":
+    if refresh_report and item["reporte_verificacion"] != "-":
         try:
             r_rep = session.head(item["reporte_verificacion"], timeout=10)
             if r_rep.status_code == 200 and "Last-Modified" in r_rep.headers:
                 dt = parsedate_to_datetime(r_rep.headers["Last-Modified"])
                 item["fecha_publicacion_web"] = dt.strftime("%Y-%m-%d")
-                item["fecha_publicacion"] = dt.strftime("%Y-%m-%d")
+                if item.get("fecha_publicacion", "-") == "-":
+                    item["fecha_publicacion"] = dt.strftime("%Y-%m-%d")
         except Exception as e:
             log(f"Error obteniendo fecha reporte: {e}")
 
-    if item["testimonio_validacion"] != "-":
+    if refresh_testimonio and item["testimonio_validacion"] != "-":
         try:
             r_test = session.head(item["testimonio_validacion"], timeout=10)
             if r_test.status_code == 200 and "Last-Modified" in r_test.headers:
@@ -324,37 +347,154 @@ def extract_solution_details(session: requests.Session, sol_info: dict) -> dict:
         except Exception as e:
             log(f"Error obteniendo fecha testimonio: {e}")
 
-    # Extraer período de evaluación desde el texto del PDF
-    if fitz and item["reporte_verificacion"] != "-":
+    if refresh_report and fitz and item["reporte_verificacion"] != "-":
         try:
             r_pdf = session.get(item["reporte_verificacion"], timeout=20)
             if r_pdf.status_code == 200:
                 doc = fitz.open(stream=r_pdf.content, filetype="pdf")
                 txt = " ".join(p.get_text() for p in doc)
 
-                # 1. Intentar con Gemini si la API key está disponible
                 gemini_period = extract_period_with_gemini(txt, session)
                 if gemini_period:
                     item["periodo_evaluacion"] = gemini_period
-                else:
-                    # 2. Fallback a expresiones regulares
-                    m = re.search(r"(?:entre|durante|desde|en|con siembra realizada el)\s+([0-9a-záéíóúñ\s\–\-]+(?:de\s+)?202[0-9])", txt, re.IGNORECASE)
+                elif item.get("periodo_evaluacion", "-") == "-":
+                    m = re.search(
+                        r"(?:entre|durante|desde|en|con siembra realizada el)\s+([0-9a-záéíóúñ\s\–\-]+(?:de\s+)?202[0-9])",
+                        txt,
+                        re.IGNORECASE,
+                    )
                     if m:
                         item["periodo_evaluacion"] = m.group(0).strip().capitalize()
-                
-                # Revisar enlaces internos del PDF si aún no hay informe detallado
+
                 if item["informe_detallado"] == "-":
                     for p in doc:
                         for l in p.get_links():
                             uri = l.get("uri", "")
                             if "informe" in uri.lower() and uri.lower().endswith(".pdf"):
-                                if name.lower() in uri.lower():
-                                    item["informe_detallado"] = uri
+                                if sol_slug.lower() in unquote(uri).lower():
+                                    item["informe_detallado"] = clean_resource_url(uri)
                                     break
         except Exception as e:
             log(f"Aviso al analizar texto PDF: {e}")
 
+
+def extract_solution_details(session: requests.Session, sol_info: dict) -> dict:
+    url = sol_info["url"]
+    name = sol_info["name"]
+    log(f"Extrayendo información detallada para nueva solución: {name} ({url})")
+
+    resp = session.get(url, timeout=25)
+    parsed = parse_solution_page_html(resp.text, url, name)
+
+    item = {
+        "categoria": format_category(sol_info["raw_cat"]),
+        "subcategoria": format_subcategory(sol_info["raw_subcat"]),
+        "solucion": parsed["display_name"],
+        "fecha_publicacion": "-",
+        "periodo_evaluacion": "-",
+        "url_inia": url,
+        "reporte_verificacion": parsed["reporte_verificacion"],
+        "informe_detallado": parsed["informe_detallado"],
+        "testimonio_validacion": parsed["testimonio_validacion"],
+        "tipo_testimonio": parsed["tipo_testimonio"],
+        "ficha_grafica": parsed["ficha_grafica"],
+        "pagina_web": parsed["pagina_web"],
+        "fecha_publicacion_web": "-",
+        "evidencia_correo": "-",
+        "fecha_testimonio": "-",
+        "convocatoria_postulacion": "-",
+    }
+
+    enrich_report_metadata(session, item, name, refresh_report=True, refresh_testimonio=True)
     return item
+
+
+def _fetch_existing_page(item: dict) -> tuple[int, str, dict | None]:
+    url = item.get("url_inia", "").strip()
+    if not url or url == "-":
+        return 0, "", None
+    sol_slug = unquote(urlparse(url).path.strip("/").split("/")[-1])
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=25)
+        if resp.status_code != 200:
+            return resp.status_code, sol_slug, None
+        parsed = parse_solution_page_html(resp.text, url, sol_slug)
+        return 200, sol_slug, parsed
+    except Exception as exc:
+        log(f"  [Aviso Sync] Error consultando ficha {url}: {exc}")
+        return 0, sol_slug, None
+
+
+def sync_existing_solutions(session: requests.Session, known_data: list) -> bool:
+    """Sincroniza diariamente todos los enlaces y recursos de las fichas existentes con INIA Converge."""
+    log("Sincronizando contenido de fichas existentes con el portal INIA Converge...")
+    changed = False
+    results = {}
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        future_map = {executor.submit(_fetch_existing_page, item): idx for idx, item in enumerate(known_data)}
+        for future in as_completed(future_map):
+            idx = future_map[future]
+            results[idx] = future.result()
+
+    direct_fields = [
+        "pagina_web",
+        "reporte_verificacion",
+        "testimonio_validacion",
+        "tipo_testimonio",
+        "ficha_grafica",
+    ]
+
+    for idx, item in enumerate(known_data):
+        status_code, sol_slug, parsed = results.get(idx, (0, "", None))
+        if status_code != 200 or not parsed:
+            continue
+
+        # Guarda de integridad: una ficha válida de Converge tiene al menos imagen de ficha o un documento
+        if (
+            parsed["reporte_verificacion"] == "-"
+            and parsed["testimonio_validacion"] == "-"
+            and parsed["ficha_grafica"] == "-"
+        ):
+            log(f"  [Aviso Sync] Ficha {item['solucion']} devolvió HTML sin recursos; se omite por seguridad.")
+            continue
+
+        report_changed = False
+        testimonio_changed = False
+
+        for field in direct_fields:
+            old_val = clean_resource_url(item.get(field, "-")) if field != "tipo_testimonio" else (item.get(field) or "-")
+            new_val = parsed[field]
+            if old_val != new_val:
+                log(f"  [SYNC FICHA] {item['solucion']} -> {field}: '{item.get(field, '-')}' => '{new_val}'")
+                item[field] = new_val
+                changed = True
+                if field == "reporte_verificacion":
+                    report_changed = True
+                elif field == "testimonio_validacion":
+                    testimonio_changed = True
+
+        # Si el HTML incluye explícitamente un nuevo informe detallado, actualizarlo
+        if parsed["informe_detallado"] != "-":
+            old_inf = clean_resource_url(item.get("informe_detallado", "-"))
+            if old_inf != parsed["informe_detallado"]:
+                log(f"  [SYNC FICHA] {item['solucion']} -> informe_detallado: '{item.get('informe_detallado', '-')}' => '{parsed['informe_detallado']}'")
+                item["informe_detallado"] = parsed["informe_detallado"]
+                changed = True
+
+        # Si cambió el PDF de reporte o testimonio, re-extraer metadatos asociados
+        if report_changed or testimonio_changed:
+            if report_changed and parsed["informe_detallado"] == "-":
+                item["informe_detallado"] = "-"
+            enrich_report_metadata(
+                session,
+                item,
+                sol_slug,
+                refresh_report=report_changed,
+                refresh_testimonio=testimonio_changed,
+            )
+
+    return changed
 
 
 def check_single_website(item: dict) -> dict:
@@ -523,8 +663,7 @@ def send_dead_links_alert(inactive_items: list):
 def check_new_solutions():
     log("=== Iniciando Verificación Automática de INIA Converge ===")
     known_data = get_known_data()
-    known_by_name = {normalize_name(d["solucion"]): d for d in known_data}
-    known_urls = set(d["url_inia"].lower().rstrip("/") for d in known_data)
+    known_by_url = {d["url_inia"].lower().rstrip("/"): d for d in known_data if d.get("url_inia")}
     log(f"Soluciones registradas localmente en la base: {len(known_data)}")
 
     session = requests.Session()
@@ -538,33 +677,63 @@ def check_new_solutions():
 
     log(f"Soluciones detectadas online en portal INIA: {len(online_solutions)}")
 
-    # Detectar nuevas soluciones o sellos reubicados (cambio de URL/categoría)
+    # Emparejar primero por URL exacta y usar nombre normalizado solo para sellos cuya URL cambió
+    unmatched_known_by_name = {
+        normalize_name(d["solucion"]): d
+        for d in known_data
+        if d.get("url_inia", "").lower().rstrip("/") not in online_solutions
+    }
+
     nuevas = []
     cambios_detectados = False
+    matched_known_ids = set()
 
     for url_key, info in online_solutions.items():
-        norm_name = normalize_name(info["name"])
-        if norm_name in known_by_name:
-            item = known_by_name[norm_name]
-            current_url = item.get("url_inia", "").lower().rstrip("/")
-            new_url = info["url"].lower().rstrip("/")
-            new_cat = format_category(info["raw_cat"])
-            new_subcat = format_subcategory(info["raw_subcat"])
+        new_cat = format_category(info["raw_cat"])
+        new_subcat = format_subcategory(info["raw_subcat"])
 
-            if current_url != new_url or item.get("subcategoria") != new_subcat or item.get("categoria") != new_cat:
-                log(f"  [ACTUALIZACIÓN DE SELLO REUBICADO] {item['solucion']}:")
-                if current_url != new_url:
-                    log(f"    URL INIA: {item.get('url_inia')} -> {info['url']}")
-                    item["url_inia"] = info["url"]
-                if item.get("subcategoria") != new_subcat:
-                    log(f"    Subcategoría: {item.get('subcategoria')} -> {new_subcat}")
-                    item["subcategoria"] = new_subcat
-                if item.get("categoria") != new_cat:
-                    log(f"    Categoría: {item.get('categoria')} -> {new_cat}")
-                    item["categoria"] = new_cat
+        if url_key in known_by_url:
+            item = known_by_url[url_key]
+            matched_known_ids.add(id(item))
+            if item.get("subcategoria") != new_subcat or item.get("categoria") != new_cat:
+                log(f"  [ACTUALIZACIÓN DE CATEGORÍA] {item['solucion']}: {item.get('categoria')}/{item.get('subcategoria')} -> {new_cat}/{new_subcat}")
+                item["categoria"] = new_cat
+                item["subcategoria"] = new_subcat
                 cambios_detectados = True
-        elif url_key not in known_urls:
-            nuevas.append(info)
+        else:
+            norm_name = normalize_name(info["name"])
+            if norm_name in unmatched_known_by_name:
+                item = unmatched_known_by_name.pop(norm_name)
+                matched_known_ids.add(id(item))
+                log(f"  [ACTUALIZACIÓN DE SELLO REUBICADO] {item['solucion']}:")
+                log(f"    URL INIA: {item.get('url_inia')} -> {info['url']}")
+                item["url_inia"] = info["url"]
+                item["categoria"] = new_cat
+                item["subcategoria"] = new_subcat
+                cambios_detectados = True
+            else:
+                nuevas.append(info)
+
+    # Verificar si alguna solución local ya no existe en el portal (confirmando HTTP 404 directo)
+    if online_solutions:
+        bajas = []
+        for d in known_data:
+            if id(d) not in matched_known_ids and d.get("url_inia"):
+                try:
+                    r_chk = session.get(d["url_inia"], timeout=15)
+                    if r_chk.status_code == 404:
+                        log(f"  [BAJA EN PORTAL INIA] {d['solucion']} ({d['url_inia']}) devolvió HTTP 404 y fue retirada.")
+                        bajas.append(id(d))
+                except Exception:
+                    pass
+        if bajas:
+            known_data[:] = [d for d in known_data if id(d) not in bajas]
+            cambios_detectados = True
+
+    # Sincronizar enlaces y recursos de todas las soluciones existentes contra las fichas actuales de INIA
+    ficha_changes = sync_existing_solutions(session, known_data)
+    if ficha_changes:
+        cambios_detectados = True
 
     if nuevas:
         log(f"¡ALERTA! Se detectaron {len(nuevas)} solución(es) NUEVA(S) en el portal:")
@@ -575,7 +744,7 @@ def check_new_solutions():
             known_data.append(new_sol)
 
     if cambios_detectados:
-        log("Se aplicaron actualizaciones de sellos reubicados en la base local.")
+        log("Se aplicaron actualizaciones desde el portal INIA Converge en la base local.")
 
     inactive_items, web_state_changed = check_company_websites(known_data)
     if inactive_items:

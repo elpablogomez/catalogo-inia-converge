@@ -95,13 +95,13 @@
     "testimonio_validacion": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Ucrop.it/Testimonio%20ucropit.pdf",
     "tipo_testimonio": "PDF",
     "ficha_grafica": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/Ucrop.it/FichaWebUcropit.png",
-    "pagina_web": "https://ucrop.it/es/inicio/",
+    "pagina_web": "https://ucrop.it/",
     "fecha_publicacion_web": "2025-08-19",
     "evidencia_correo": "Carlos Schiavi (2025-08-19 10:22): 'Bueno, quedó el reporte con el link...'",
     "fecha_testimonio": "2026-01-19",
-    "web_estado": "Inactiva",
-    "web_detalle": "HTTP 404",
-    "web_ultimo_chequeo": "2026-12-09",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Abril 2024"
   },
   {
@@ -158,13 +158,13 @@
     "testimonio_validacion": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/BioGuardians/Testimonio_Bioguardians.pdf",
     "tipo_testimonio": "PDF",
     "ficha_grafica": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/BioGuardians/BioGuardians_FichaWeb.png",
-    "pagina_web": "https://www.bioguardiansuy.com/",
+    "pagina_web": "-",
     "fecha_publicacion_web": "2026-09-09",
     "evidencia_correo": "Ariel Lutenberg (2026-09-09 13:28): '¡Genial! Quedó perfecto, Carlos. Muchas gracias. Ahora mismo le notifico a la empresa.'",
     "fecha_testimonio": "2026-09-09",
-    "web_estado": "Inactiva",
-    "web_detalle": "HTTP 404",
-    "web_ultimo_chequeo": "2026-12-09",
+    "web_estado": "Sin web",
+    "web_detalle": "No registrada",
+    "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Abril 2024"
   },
   {
@@ -435,9 +435,9 @@
     "fecha_publicacion_web": "2026-06-26",
     "evidencia_correo": "Carlos Schiavi (2026-06-26 13:40): 'Creo que quedó todo... Bien, ahí quedó reordenado. Buen finde.'",
     "fecha_testimonio": "2026-06-26",
-    "web_estado": "Activa",
-    "web_detalle": "HTTP 200",
-    "web_ultimo_chequeo": "2026-12-09",
+    "web_estado": "Inactiva",
+    "web_detalle": "Timeout (>15s)",
+    "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Mayo 2025"
   },
   {
