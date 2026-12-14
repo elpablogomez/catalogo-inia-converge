@@ -36,9 +36,9 @@
     "fecha_publicacion_web": "2025-03-10",
     "evidencia_correo": "Carlos Schiavi (2025-03-10 12:17): 'Bueno, quedó subido el material que mandaste de Agroyeitos'",
     "fecha_testimonio": "2025-05-06",
-    "web_estado": "Activa",
-    "web_detalle": "HTTP 200",
-    "web_ultimo_chequeo": "2026-12-09",
+    "web_estado": "Inactiva",
+    "web_detalle": "Timeout (>15s)",
+    "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Abril 2024"
   },
   {
@@ -394,8 +394,8 @@
     "evidencia_correo": "Carlos Schiavi (2025-08-08 18:16): 'Perfecto! Ya quedó el informe también. Buen finde!!'",
     "fecha_testimonio": "2026-01-19",
     "web_estado": "Activa",
-    "web_detalle": "HTTP 200",
-    "web_ultimo_chequeo": "2026-12-09",
+    "web_detalle": "HTTP 202",
+    "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Septiembre 2023"
   },
   {
@@ -435,8 +435,8 @@
     "fecha_publicacion_web": "2026-06-26",
     "evidencia_correo": "Carlos Schiavi (2026-06-26 13:40): 'Creo que quedó todo... Bien, ahí quedó reordenado. Buen finde.'",
     "fecha_testimonio": "2026-06-26",
-    "web_estado": "Inactiva",
-    "web_detalle": "Timeout (>15s)",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
     "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Mayo 2025"
   },
@@ -457,8 +457,8 @@
     "evidencia_correo": "Carlos Schiavi (2025-02-04 14:27): 'Listo!'",
     "fecha_testimonio": "2025-02-04",
     "web_estado": "Activa",
-    "web_detalle": "HTTP 200",
-    "web_ultimo_chequeo": "2026-12-09",
+    "web_detalle": "HTTP 202",
+    "web_ultimo_chequeo": "2026-12-14",
     "convocatoria_postulacion": "Octubre 2024"
   },
   {
