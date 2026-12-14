@@ -35,8 +35,8 @@
     "fecha_publicacion_web": "2025-03-10",
     "evidencia_correo": "Carlos Schiavi (2025-03-10 12:17): 'Bueno, quedó subido el material que mandaste de Agroyeitos'",
     "fecha_testimonio": "2025-05-06",
-    "web_estado": "Inactiva",
-    "web_detalle": "Timeout (>15s)",
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
     "web_ultimo_chequeo": "2026-12-14"
   },
   {
