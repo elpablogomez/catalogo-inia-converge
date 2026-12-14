@@ -16,6 +16,7 @@ Monitor Diario Automatizado de INIA Converge
 import os
 import sys
 import json
+import time
 import re
 import html
 import ssl
@@ -551,8 +552,160 @@ def check_single_website(item: dict) -> dict:
     return {"solucion": solucion, "url": url, "estado": estado, "detalle": detalle}
 
 
+GLOBALPING_API = "https://api.globalping.io/v1/measurements"
+
+
+def _short_isp_name(network: str) -> str:
+    low = (network or "").lower()
+    if "administracion nacional de telecomunicaciones" in low or "antel" in low:
+        return "Antel"
+    if "telefonica" in low or "movistar" in low:
+        return "Telefonica"
+    if "telecom" in low:
+        return "Telecom"
+    if "telecentro" in low:
+        return "Telecentro"
+    return (network or "ISP")[:22].strip()
+
+
+def _run_globalping_http(url: str, locations: list[dict]) -> list[dict] | None:
+    """Ejecuta una medición HTTP en Globalping desde las ubicaciones solicitadas."""
+    p = urlparse(url)
+    if not p.hostname:
+        return None
+
+    scheme = (p.scheme or "https").lower()
+    req_obj = {
+        "method": "GET",
+        "path": p.path if p.path else "/",
+        "headers": {"User-Agent": "Mozilla/5.0"},
+    }
+    if p.query:
+        req_obj["query"] = p.query
+
+    payload = {
+        "type": "http",
+        "target": p.hostname,
+        "locations": locations,
+        "measurementOptions": {
+            "protocol": "HTTPS" if scheme == "https" else "HTTP",
+            "port": p.port or (443 if scheme == "https" else 80),
+            "request": req_obj,
+        },
+    }
+
+    try:
+        resp = requests.post(GLOBALPING_API, json=payload, timeout=15)
+        if resp.status_code == 422 and len(locations) > 1:
+            fallback_locs = [
+                {"country": "UY", "limit": 1},
+                {"country": "AR", "tags": ["eyeball-network"], "limit": 2},
+            ]
+            resp = requests.post(
+                GLOBALPING_API,
+                json={**payload, "locations": fallback_locs},
+                timeout=15,
+            )
+        if resp.status_code != 202:
+            return None
+
+        mid = resp.json().get("id")
+        if not mid:
+            return None
+
+        for _ in range(14):
+            time.sleep(1.2)
+            poll = requests.get(f"{GLOBALPING_API}/{mid}", timeout=15)
+            if poll.status_code != 200:
+                continue
+            data = poll.json()
+            if data.get("status") != "in-progress":
+                return data.get("results", [])
+    except Exception as exc:
+        log(f"  [Aviso Globalping] Error consultando {url}: {exc}")
+    return None
+
+
+def _is_probe_failure(res_entry: dict) -> tuple[bool, str]:
+    rr = res_entry.get("result", {})
+    status = rr.get("status")
+    code = rr.get("statusCode")
+    if status == "finished" and isinstance(code, int):
+        if 200 <= code < 400 or code in (403, 429):
+            return False, ""
+        return True, f"HTTP {code}"
+
+    if status == "failed":
+        raw = (rr.get("rawOutput") or "").lower()
+        if "timed out" in raw:
+            return True, "Timeout"
+        if "dns" in raw:
+            return True, "Error DNS"
+        if "tls" in raw or "ssl" in raw or "cert" in raw:
+            return True, "Error SSL"
+        return True, "Error de conexión"
+
+    return False, ""
+
+
+def _check_url_regional_uy_ar(url: str) -> tuple[bool, str]:
+    """Verifica que una URL sea accesible desde ISPs residenciales de Uruguay y Argentina."""
+    primary_locations = [
+        {"country": "UY", "tags": ["eyeball-network"], "limit": 1},
+        {"country": "AR", "network": "Telecom", "limit": 1},
+        {"country": "AR", "network": "Telefonica", "limit": 1},
+    ]
+    results = _run_globalping_http(url, primary_locations)
+    if not results:
+        return True, ""
+
+    confirmed_failures = []
+    for entry in results:
+        failed, reason = _is_probe_failure(entry)
+        if not failed:
+            continue
+
+        probe = entry.get("probe", {})
+        country = probe.get("country", "SA")
+        asn = probe.get("asn")
+        isp_label = _short_isp_name(probe.get("network", ""))
+
+        # Reintento puntual en el mismo ASN/país para descartar hipos aislados del nodo
+        confirm_loc = [{"country": country, "asn": asn, "limit": 1}] if asn else [{"country": country, "limit": 1}]
+        time.sleep(1.0)
+        confirm_res = _run_globalping_http(url, confirm_loc)
+        if confirm_res:
+            c_failed, c_reason = _is_probe_failure(confirm_res[0])
+            if c_failed:
+                confirmed_failures.append(f"{c_reason or reason} en {country} ({isp_label})")
+
+    if confirmed_failures:
+        # Deduplicar manteniendo orden
+        uniq = list(dict.fromkeys(confirmed_failures))
+        return False, "; ".join(uniq)
+    return True, ""
+
+
+def verify_regional_access_uy_ar(urls: list[str]) -> dict[str, tuple[bool, str]]:
+    """Valida en paralelo controlado la accesibilidad desde UY y AR para un conjunto de URLs únicas."""
+    if not urls:
+        return {}
+    log(f"Verificando accesibilidad regional desde Uruguay y Argentina ({len(urls)} URL(s) únicas)...")
+    outcomes = {}
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        future_map = {executor.submit(_check_url_regional_uy_ar, u): u for u in urls}
+        for future in as_completed(future_map):
+            u = future_map[future]
+            try:
+                outcomes[u] = future.result()
+            except Exception as exc:
+                log(f"  [Aviso Regional] Excepción evaluando {u}: {exc}")
+                outcomes[u] = (True, "")
+    return outcomes
+
+
 def check_company_websites(known_data: list) -> tuple[list[dict], bool]:
-    """Comprueba en paralelo el estado de los sitios web registrados en el catálogo."""
+    """Comprueba en paralelo el estado de los sitios web registrados en el catálogo (directo + UY/AR)."""
     log("Verificando estado de los sitios web de las empresas...")
     results_by_idx = {}
     with ThreadPoolExecutor(max_workers=8) as executor:
@@ -569,6 +722,22 @@ def check_company_websites(known_data: list) -> tuple[list[dict], bool]:
                     "estado": "Inactiva",
                     "detalle": str(exc)[:120],
                 }
+
+    # Segunda fase: validar desde Uruguay (Antel) y Argentina (Telecom / Telefonica) las webs activas
+    active_unique_urls = sorted(
+        {
+            res["url"]
+            for res in results_by_idx.values()
+            if res["estado"] == "Activa" and res["url"] and res["url"] != "-"
+        }
+    )
+    regional_map = verify_regional_access_uy_ar(active_unique_urls)
+    for res in results_by_idx.values():
+        if res["estado"] == "Activa" and res["url"] in regional_map:
+            ok_reg, reg_detail = regional_map[res["url"]]
+            if not ok_reg:
+                res["estado"] = "Inactiva"
+                res["detalle"] = reg_detail
 
     today_str = datetime.now().strftime("%Y-%m-%d")
     inactive_items = []
