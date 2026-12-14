@@ -521,7 +521,7 @@ def check_single_website(item: dict) -> dict:
         if resp is None or resp.status_code in (403, 405, 406, 501) or resp.status_code >= 400:
             try:
                 resp = requests.get(url, headers=HEADERS, timeout=15, allow_redirects=True, stream=True)
-            except requests.exceptions.ConnectionError:
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
                 resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15, allow_redirects=True, stream=True)
             resp.close()
         estado, detalle = _classify_status(resp.status_code)
@@ -533,6 +533,20 @@ def check_single_website(item: dict) -> dict:
         estado, detalle = "Inactiva", "Error de conexión / DNS"
     except Exception as exc:
         estado, detalle = "Inactiva", str(exc)[:120]
+
+    # Respaldo ante bloqueos de IP a datacenters (GitHub Actions / Azure) o WAF
+    if estado in ("Inactiva", "Bloqueo WAF") and (
+        "Timeout" in detalle or "conexión" in detalle or estado == "Bloqueo WAF"
+    ):
+        try:
+            probe = requests.get("https://api.microlink.io", params={"url": url}, timeout=20)
+            if probe.status_code == 200:
+                pdata = probe.json()
+                pcode = pdata.get("statusCode")
+                if pdata.get("status") == "success" and isinstance(pcode, int) and 200 <= pcode < 400:
+                    estado, detalle = "Activa", f"HTTP {pcode}"
+        except Exception:
+            pass
 
     return {"solucion": solucion, "url": url, "estado": estado, "detalle": detalle}
 
@@ -566,7 +580,8 @@ def check_company_websites(known_data: list) -> tuple[list[dict], bool]:
         new_estado = res["estado"]
         new_detalle = res["detalle"]
 
-        if prev_estado != new_estado or item.get("web_detalle") != new_detalle or not item.get("web_ultimo_chequeo"):
+        detail_changed = (new_estado != "Activa" and item.get("web_detalle") != new_detalle)
+        if prev_estado != new_estado or detail_changed or not item.get("web_ultimo_chequeo"):
             item["web_estado"] = new_estado
             item["web_detalle"] = new_detalle
             item["web_ultimo_chequeo"] = today_str
