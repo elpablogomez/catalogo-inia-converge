@@ -411,13 +411,13 @@
     "testimonio_validacion": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/SensorData/Testimonio%20SensorData.pdf",
     "tipo_testimonio": "PDF",
     "ficha_grafica": "https://inia.uy/sites/default/files/gras/contenidogras/Reportes/Converge/PaginasProductos/SensorData/ficha%20web%20SensorData.png",
-    "pagina_web": "https://sensordata.com.uy/",
+    "pagina_web": "https://www.sensordata.com.uy/",
     "fecha_publicacion_web": "2026-06-26",
     "evidencia_correo": "Carlos Schiavi (2026-06-26 13:40): 'Creo que quedó todo... Bien, ahí quedó reordenado. Buen finde.'",
     "fecha_testimonio": "2026-06-26",
-    "web_estado": "Inactiva",
-    "web_detalle": "Timeout en AR (Telefonica)",
-    "web_ultimo_chequeo": "2026-12-14"
+    "web_estado": "Activa",
+    "web_detalle": "HTTP 200",
+    "web_ultimo_chequeo": "2026-12-15"
   },
   {
     "categoria": "Vegetal Intensivo",
