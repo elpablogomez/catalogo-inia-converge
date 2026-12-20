@@ -476,9 +476,9 @@
     "evidencia_correo": "-",
     "fecha_testimonio": "2026-09-17",
     "convocatoria_postulacion": "-",
-    "web_estado": "Activa",
-    "web_detalle": "HTTP 200",
-    "web_ultimo_chequeo": "2026-12-09"
+    "web_estado": "Inactiva",
+    "web_detalle": "Timeout en UY (Antel)",
+    "web_ultimo_chequeo": "2026-12-20"
   },
   {
     "categoria": "Vegetal Extensivo",
