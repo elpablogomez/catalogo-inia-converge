@@ -115,9 +115,9 @@
     "fecha_publicacion_web": "2025-02-04",
     "evidencia_correo": "Carlos Schiavi (2025-02-04 10:50): 'Creo que quedó todo lo que estaba propuesto en el mensaje de Ariel'",
     "fecha_testimonio": "2026-01-19",
-    "web_estado": "Activa",
-    "web_detalle": "HTTP 200",
-    "web_ultimo_chequeo": "2026-12-09"
+    "web_estado": "Inactiva",
+    "web_detalle": "HTTP 500 en UY (Antel); HTTP 500 en AR (Telefonica)",
+    "web_ultimo_chequeo": "2026-12-27"
   },
   {
     "categoria": "Vegetal Extensivo",
